@@ -148,33 +148,43 @@ http://localhost:5173
 
 ---
 
-The application uses SQLite with three main tables.
-Stores user information including:
-- username
-- email
-- hashed password
-- role (Teacher or Student)
-Stores quiz details such as:
-- title
-- subject
-- difficulty
-- questions
-- creator
-- unique quiz code
-Stores quiz attempts including:
-- student name
-- score
-- duration
-- responses
-- submission time
+## 💾 Database Schema
+
+The application uses **SQLite** (or any configured SQL database) with three main tables:
+
+### 1. `Users`
+Stores user credential profiles:
+* `username`: Profile display nickname.
+* `email`: Registration email.
+* `password`: Securely hashed password credential.
+* `role`: User account permissions (`teacher` or `student`).
+
+### 2. `Quizzes`
+Stores assessment details:
+* `title`: Topic or exam label.
+* `subject`: Custom subject classification.
+* `difficulty`: Level of analytical challenge (`easy`, `medium`, `hard`).
+* `questions`: JSON representation of MCQs and explanations.
+* `creator`: User ID reference.
+* `code`: Unique 6-character access string.
+
+### 3. `Submissions`
+Tracks completed test attempts:
+* `student_name`: Name entered by test taker.
+* `score`: Quiz performance grade percentage.
+* `duration`: Seconds spent taking the quiz.
+* `responses`: JSON representation of selected options.
+* `submission_time`: Formatted completion timestamp.
 
 ---
 
-- Export quiz results to CSV
-- Question editing after AI generation
-- Support for image-based questions
-- Leaderboards and quiz statistics
-- PostgreSQL deployment support
+## 🚀 Future Roadmap
+
+* 📈 **Leaderboards**: Dashboard metrics and statistics ranking.
+* 📝 **Manual Editing**: Ability to edit AI-generated questions before publishing.
+* 📊 **CSV Export**: Ability to download student grades sheet in CSV format.
+* 🖼️ **Media Integration**: Support for image/diagram-based questions.
+* 🗄️ **PostgreSQL Support**: Out-of-the-box configurations for production deployment.
 
 ---
 
