@@ -150,7 +150,7 @@ http://localhost:5173
 
 ## 💾 Database Schema
 
-The application uses **SQLite** (or any configured SQL database) with three main tables:
+The application uses **MySQL** (configured in `.env` via SQLAlchemy) with three main tables:
 
 ### 1. `Users`
 Stores user credential profiles:
