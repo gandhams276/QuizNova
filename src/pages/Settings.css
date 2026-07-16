@@ -1,0 +1,88 @@
+.settings-container {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.settings-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.settings-card-header {
+  border-bottom: 1px solid var(--border-glass);
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+}
+
+/* Theme Swatches Selector */
+.theme-selector-group {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.theme-swatch {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.theme-swatch:hover {
+  transform: scale(1.1);
+}
+
+.theme-swatch.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+.theme-swatch.space {
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+}
+
+.theme-swatch.sunset {
+  background: linear-gradient(135deg, #f97316, #e11d48);
+}
+
+.theme-swatch.emerald {
+  background: linear-gradient(135deg, #059669, #06b6d4);
+}
+
+.theme-swatch.light {
+  background: linear-gradient(135deg, #ffffff, #cbd5e1);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.theme-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Warning Delete Block */
+.danger-zone {
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  border-radius: var(--radius-lg);
+  background: rgba(244, 63, 94, 0.04);
+  padding: 24px;
+  margin-top: 12px;
+}
+
+.danger-title {
+  color: var(--color-danger);
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+}

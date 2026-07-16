@@ -1,0 +1,193 @@
+.results-container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.score-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+
+/* Glowing Circular Gauge */
+.gauge-outer {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 4px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+  transition: var(--transition-smooth);
+}
+
+.gauge-outer.success {
+  border-color: var(--color-success);
+  box-shadow: inset 0 0 15px rgba(16, 185, 129, 0.1), var(--shadow-glow-success);
+}
+
+.gauge-outer.warning {
+  border-color: var(--color-warning);
+  box-shadow: inset 0 0 15px rgba(245, 158, 11, 0.1), 0 0 20px rgba(245, 158, 11, 0.25);
+}
+
+.gauge-outer.danger {
+  border-color: var(--color-danger);
+  box-shadow: inset 0 0 15px rgba(244, 63, 94, 0.1), 0 0 20px rgba(244, 63, 94, 0.25);
+}
+
+.gauge-value {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 2.2rem;
+  color: #ffffff;
+}
+
+.gauge-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* Stats Row */
+.stats-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.stat-glow-card {
+  background: rgba(10, 13, 30, 0.4);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-val {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #ffffff;
+}
+
+.stat-lbl {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Review Accordion Cards */
+.review-title {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-card {
+  padding: 24px;
+}
+
+.review-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.review-badge-icon {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.review-badge-icon.correct {
+  color: var(--color-success);
+}
+
+.review-badge-icon.incorrect {
+  color: var(--color-danger);
+}
+
+.review-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0 16px;
+}
+
+@media (max-width: 600px) {
+  .review-options-grid {
+    grid-template-columns: 1fr;
+  }
+  .stats-cards-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.review-option {
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-glass);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.review-option.correct {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: var(--color-success);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.review-option.incorrect {
+  background: rgba(244, 63, 94, 0.1);
+  border-color: var(--color-danger);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.review-explanation {
+  background: rgba(99, 102, 241, 0.05);
+  border-left: 3px solid var(--color-primary);
+  padding: 12px 16px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.results-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 480px) {
+  .results-actions {
+    flex-direction: column;
+  }
+  .results-actions button {
+    width: 100%;
+  }
+}
