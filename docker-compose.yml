@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # MySQL Database Container
+  db:
+    image: mysql:8.0
+    container_name: quiznova-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: sirisha
+      MYSQL_DATABASE: quiznova
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  # Python Flask API Service Container
+  backend:
+    build:
+      context: ./backend
+    container_name: quiznova-backend
+    restart: always
+    env_file:
+      - ./backend/.env
+    environment:
+      - DATABASE_URL=mysql+pymysql://root:sirisha@db:3306/quiznova
+      - PORT=8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+  # Nginx + React/Vite Frontend Container
+  frontend:
+    build:
+      context: .
+    container_name: quiznova-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql-data:

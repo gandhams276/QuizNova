@@ -178,6 +178,33 @@ Tracks completed test attempts:
 
 ---
 
+## 🐳 Docker Deployment (Containerized Execution)
+
+For a fully automated setup that handles the frontend server, python APIs, and the MySQL database in containerized isolation, use **Docker Compose**.
+
+### Prerequisites
+Make sure you have [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running on your machine.
+
+### Spin up the Application
+
+1. Open your terminal at the project root directory.
+2. Build and launch all services in the background:
+   ```bash
+   docker-compose up --build
+   ```
+3. Open your browser and navigate to:
+   * **Frontend**: `http://localhost` (Port 80)
+   * **API Backend**: `http://localhost:8080` (Port 8080)
+
+*The compose cluster loads your `GEMINI_API_KEY` and secret tokens automatically from your `backend/.env` configuration.*
+
+To stop the running containers:
+```bash
+docker-compose down
+```
+
+---
+
 ## 🚀 Future Roadmap
 
 * 📈 **Leaderboards**: Dashboard metrics and statistics ranking.
