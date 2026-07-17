@@ -38,11 +38,9 @@ export default function Navbar({ activePage, setActivePage, userName, userRole, 
           className={`nav-link ${activePage === 'dashboard' ? 'active' : ''}`}
           onClick={() => {
             if (!localStorage.getItem('quiznova_token')) {
-              setActivePage('dashboard'); // Shows Auth page
-            } else if (userRole === 'teacher') {
-              setActivePage('dashboard'); // Opens Creator portal
+              setActivePage('dashboard'); // Shows Auth page (forces login)
             } else {
-              alert("Only Teacher accounts can access the Creator Portal. You can change your role in Settings or register a Teacher account.");
+              setActivePage('dashboard'); // Opens Creator portal
             }
           }}
         >
