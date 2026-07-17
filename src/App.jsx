@@ -338,6 +338,7 @@ export default function App() {
           setActivePage={setActivePage} 
           userName={userName}
           userRole={userRole}
+          onLogOut={handleLogOut}
         />
       )}
       

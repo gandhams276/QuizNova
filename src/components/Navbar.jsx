@@ -1,11 +1,29 @@
-import React from 'react';
-import { Zap, BookOpen, Layers, Settings, User } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Zap, BookOpen, Layers, Settings, User, LogOut, ChevronDown } from 'lucide-react';
 import './Navbar.css';
 
 /**
- * Navbar Component for QuizNova
+ * Navbar Component for QuizNova with user profile dropdown
  */
-export default function Navbar({ activePage, setActivePage, userName, userRole }) {
+export default function Navbar({ activePage, setActivePage, userName, userRole, onLogOut }) {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const handleDropdownItemClick = (page) => {
+    setActivePage(page);
+    setDropdownOpen(false);
+  };
+
   return (
     <nav className="navbar">
       <div className="nav-links">
@@ -16,20 +34,15 @@ export default function Navbar({ activePage, setActivePage, userName, userRole }
           <BookOpen size={16} />
           <span>Arena</span>
         </button>
-        <button 
-          className={`nav-link ${activePage === 'dashboard' ? 'active' : ''}`}
-          onClick={() => setActivePage('dashboard')}
-        >
-          <Layers size={16} />
-          <span>Creator Portal</span>
-        </button>
-        <button 
-          className={`nav-link ${activePage === 'settings' ? 'active' : ''}`}
-          onClick={() => setActivePage('settings')}
-        >
-          <Settings size={16} />
-          <span>Settings</span>
-        </button>
+        {userName && userRole === 'teacher' && (
+          <button 
+            className={`nav-link ${activePage === 'dashboard' ? 'active' : ''}`}
+            onClick={() => setActivePage('dashboard')}
+          >
+            <Layers size={16} />
+            <span>Creator Portal</span>
+          </button>
+        )}
       </div>
 
       <div className="nav-brand" onClick={() => setActivePage('home')}>
@@ -37,13 +50,51 @@ export default function Navbar({ activePage, setActivePage, userName, userRole }
         <span className="nav-logo-text">QuizNova</span>
       </div>
 
-      <div className="nav-profile">
+      <div className="nav-profile" ref={dropdownRef}>
         {userName ? (
-          <div className="user-badge animate-fade-in">
-            <div className="user-avatar" />
-            <span className="user-name">
-              {userName} ({userRole === 'teacher' ? 'Creator' : 'Student'})
-            </span>
+          <div className="profile-wrapper">
+            <button 
+              className={`user-badge-btn ${dropdownOpen ? 'active' : ''}`}
+              onClick={() => setDropdownOpen(!dropdownOpen)}
+            >
+              <div className="user-avatar">
+                {userName.charAt(0).toUpperCase()}
+              </div>
+              <span className="user-name">{userName}</span>
+              <ChevronDown size={14} className={`chevron-icon ${dropdownOpen ? 'open' : ''}`} />
+            </button>
+
+            {dropdownOpen && (
+              <div className="profile-dropdown animate-fade-in">
+                <div className="dropdown-header">
+                  <div className="header-info">
+                    <span className="header-username">{userName}</span>
+                    <span className="header-role-badge">
+                      {userRole === 'teacher' ? 'Creator' : 'Student'}
+                    </span>
+                  </div>
+                </div>
+                <div className="dropdown-divider" />
+                <button 
+                  className="dropdown-item" 
+                  onClick={() => handleDropdownItemClick('settings')}
+                >
+                  <Settings size={14} />
+                  <span>Settings</span>
+                </button>
+                <div className="dropdown-divider" />
+                <button 
+                  className="dropdown-item logout-btn" 
+                  onClick={() => {
+                    setDropdownOpen(false);
+                    onLogOut();
+                  }}
+                >
+                  <LogOut size={14} />
+                  <span>Log Out</span>
+                </button>
+              </div>
+            )}
           </div>
         ) : (
           <button 
