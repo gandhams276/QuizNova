@@ -132,6 +132,9 @@ export default function App() {
   }, [userName]);
 
   const handleAuthSuccess = (token, user) => {
+    // Reset the activity timestamp before changing the token state to prevent immediate logout triggers
+    localStorage.setItem('quiznova_last_active', Date.now().toString());
+
     setAuthToken(token);
     setUserName(user.username);
     setUserRole(user.role);
@@ -157,6 +160,7 @@ export default function App() {
     localStorage.removeItem('quiznova_token');
     localStorage.removeItem('quiznova_username');
     localStorage.removeItem('quiznova_userrole');
+    localStorage.removeItem('quiznova_last_active');
     
     setActivePage('home');
   };
