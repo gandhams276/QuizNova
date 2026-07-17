@@ -1,7 +1,4 @@
-version: '3.8'
-
 services:
-  # MySQL Database Container
   db:
     image: mysql:8.0
     container_name: quiznova-db
@@ -14,7 +11,6 @@ services:
     volumes:
       - mysql-data:/var/lib/mysql
 
-  # Python Flask API Service Container
   backend:
     build:
       context: ./backend
@@ -30,7 +26,6 @@ services:
     depends_on:
       - db
 
-  # Nginx + React/Vite Frontend Container
   frontend:
     build:
       context: .
