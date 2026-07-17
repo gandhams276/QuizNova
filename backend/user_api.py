@@ -3,15 +3,13 @@ import datetime
 import jwt
 from flask import Blueprint, request, jsonify
 from user_dao import UserDAO
-from auth_middleware import build_cors_preflight_response, JWT_SECRET
+from auth_middleware import JWT_SECRET
 
 user_api_bp = Blueprint('user_api', __name__)
 user_dao = UserDAO()
 
-@user_api_bp.route('/api/auth/signup', methods=['POST', 'OPTIONS'])
+@user_api_bp.route('/api/auth/signup', methods=['POST'])
 def signup():
-    if request.method == 'OPTIONS':
-        return build_cors_preflight_response()
         
     data = request.get_json()
     username = data.get('username')
@@ -49,10 +47,8 @@ def signup():
     except Exception as e:
         return jsonify({'message': f'Server error: {str(e)}'}), 500
 
-@user_api_bp.route('/api/auth/login', methods=['POST', 'OPTIONS'])
+@user_api_bp.route('/api/auth/login', methods=['POST'])
 def login():
-    if request.method == 'OPTIONS':
-        return build_cors_preflight_response()
 
     data = request.get_json()
     email = data.get('email')

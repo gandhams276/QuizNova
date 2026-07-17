@@ -7,21 +7,9 @@ from user_dao import UserDAO
 
 JWT_SECRET = os.getenv("JWT_SECRET", "quiznova_super_secret_key_12345")
 
-def build_cors_preflight_response():
-    """Builds a CORS OK preflight response for OPTIONS requests."""
-    response = make_response()
-    response.headers.add("Access-Control-Allow-Origin", "*")
-    response.headers.add("Access-Control-Allow-Headers", "Content-Type,Authorization")
-    response.headers.add("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS")
-    return response
-
 def token_required(f):
-    """JWT decorator check. Decodes user metadata, bypassing preflight OPTIONS requests."""
     @wraps(f)
     def decorated(*args, **kwargs):
-        if request.method == 'OPTIONS':
-            return build_cors_preflight_response()
-            
         token = None
         if 'Authorization' in request.headers:
             auth_header = request.headers['Authorization']

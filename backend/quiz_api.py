@@ -6,16 +6,14 @@ import string
 import requests
 from flask import Blueprint, request, jsonify
 from quiz_dao import QuizDAO
-from auth_middleware import token_required, build_cors_preflight_response
+from auth_middleware import token_required
 
 quiz_api_bp = Blueprint('quiz_api', __name__)
 quiz_dao = QuizDAO()
 
-@quiz_api_bp.route('/api/quizzes/generate', methods=['POST', 'OPTIONS'])
+@quiz_api_bp.route('/api/quizzes/generate', methods=['POST'])
 @token_required
 def generate_quiz_content(current_user):
-    if request.method == 'OPTIONS':
-        return build_cors_preflight_response()
 
     data = request.get_json()
     source_type = data.get('sourceType', 'topic')
@@ -111,11 +109,9 @@ The JSON must match the following schema:
     except Exception as e:
         return jsonify({'message': f"Failed to generate quiz: {str(e)}"}), 500
 
-@quiz_api_bp.route('/api/quizzes', methods=['POST', 'GET', 'OPTIONS'])
+@quiz_api_bp.route('/api/quizzes', methods=['POST', 'GET'])
 @token_required
 def quizzes_handler(current_user):
-    if request.method == 'OPTIONS':
-        return build_cors_preflight_response()
 
     try:
         if request.method == 'POST':
@@ -166,10 +162,8 @@ def quizzes_handler(current_user):
     except Exception as e:
         return jsonify({'message': f'Server error: {str(e)}'}), 500
 
-@quiz_api_bp.route('/api/quizzes/<code>', methods=['GET', 'DELETE', 'OPTIONS'])
+@quiz_api_bp.route('/api/quizzes/<code>', methods=['GET', 'DELETE'])
 def quiz_detail(code):
-    if request.method == 'OPTIONS':
-        return build_cors_preflight_response()
 
     try:
         normalized_code = code.upper().strip()
@@ -205,10 +199,8 @@ def quiz_detail(code):
     except Exception as e:
         return jsonify({'message': f'Server error: {str(e)}'}), 500
 
-@quiz_api_bp.route('/api/quizzes/<code>/submit', methods=['POST', 'OPTIONS'])
+@quiz_api_bp.route('/api/quizzes/<code>/submit', methods=['POST'])
 def submit_quiz_score(code):
-    if request.method == 'OPTIONS':
-        return build_cors_preflight_response()
 
     data = request.get_json()
     student_name = data.get('studentName', 'Anonymous')
@@ -234,11 +226,9 @@ def submit_quiz_score(code):
     except Exception as e:
         return jsonify({'message': f'Server error: {str(e)}'}), 500
 
-@quiz_api_bp.route('/api/quizzes/<code>/submissions', methods=['GET', 'OPTIONS'])
+@quiz_api_bp.route('/api/quizzes/<code>/submissions', methods=['GET'])
 @token_required
 def quiz_submissions(current_user, code):
-    if request.method == 'OPTIONS':
-        return build_cors_preflight_response()
 
     try:
         normalized_code = code.upper().strip()
