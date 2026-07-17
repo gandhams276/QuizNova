@@ -12,7 +12,7 @@ load_dotenv()
 app = Flask(__name__)
 
 
-CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=True)
+CORS(app, resources={r"/api/*": {"origins": "*"}})
 
 
 app.register_blueprint(user_api_bp)
