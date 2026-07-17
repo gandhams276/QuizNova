@@ -80,3 +80,65 @@ class UserDAO(object):
             return None
         finally:
             session.close()
+
+    def delete_user(self, user_id):
+        """Permanently deletes a user from the database by ID. Cascades to credentials, quizzes, submissions."""
+        session = self.db.get_session()
+        try:
+            user = session.query(User).filter(User.id == user_id).first()
+            if not user:
+                raise ValueError("User not found.")
+            session.delete(user)
+            session.commit()
+            return True
+        except:
+            session.rollback()
+            raise
+        finally:
+            session.close()
+
+    def change_password(self, user_id, current_password, new_password):
+        """Changes password for a user. Verifies current password first."""
+        session = self.db.get_session()
+        try:
+            credential = session.query(UserCredential).filter(UserCredential.user_id == user_id).first()
+            if not credential:
+                raise ValueError("Credential record not found.")
+
+            if not bcrypt.checkpw(current_password.encode('utf-8'), credential.password_hash.encode('utf-8')):
+                raise ValueError("Current password is incorrect.")
+
+            salt = bcrypt.gensalt()
+            hashed = bcrypt.hashpw(new_password.encode('utf-8'), salt).decode('utf-8')
+            credential.password_hash = hashed
+            session.commit()
+            return True
+        except:
+            session.rollback()
+            raise
+        finally:
+            session.close()
+
+    def reset_password_by_email(self, email, new_password):
+        """Resets the password directly using the user's email address."""
+        session = self.db.get_session()
+        try:
+            user = session.query(User).filter(User.email == email).first()
+            if not user:
+                raise ValueError("No account registered with this email address.")
+
+            credential = session.query(UserCredential).filter(UserCredential.user_id == user.id).first()
+            if not credential:
+                raise ValueError("Credential profile not found.")
+
+            salt = bcrypt.gensalt()
+            hashed = bcrypt.hashpw(new_password.encode('utf-8'), salt).decode('utf-8')
+            credential.password_hash = hashed
+            session.commit()
+            return True
+        except:
+            session.rollback()
+            raise
+        finally:
+            session.close()
+

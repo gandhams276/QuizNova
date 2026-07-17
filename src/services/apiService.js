@@ -77,7 +77,31 @@ export async function generateQuizOnline(sourceType, sourceData, numQuestions, d
     sourceType,
     sourceData,
     numQuestions,
-    difficulty
   });
   return response.data;
 }
+
+/**
+ * Permanently delete the logged in user's account
+ */
+export async function deleteAccount() {
+  const response = await api.delete('/users/me');
+  return response.data;
+}
+
+/**
+ * Change the logged in user's password
+ */
+export async function changePassword(currentPassword, newPassword) {
+  const response = await api.put('/users/me/password', { currentPassword, newPassword });
+  return response.data;
+}
+
+/**
+ * Reset a forgotten password using the user's email
+ */
+export async function forgotPassword(email, newPassword) {
+  const response = await api.post('/auth/forgot-password', { email, newPassword });
+  return response.data;
+}
+

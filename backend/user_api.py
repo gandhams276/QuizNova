@@ -3,7 +3,7 @@ import datetime
 import jwt
 from flask import Blueprint, request, jsonify
 from user_dao import UserDAO
-from auth_middleware import JWT_SECRET
+from auth_middleware import JWT_SECRET, token_required
 
 user_api_bp = Blueprint('user_api', __name__)
 user_dao = UserDAO()
@@ -83,3 +83,52 @@ def login():
 
     except Exception as e:
         return jsonify({'message': f'Server error: {str(e)}'}), 500
+
+@user_api_bp.route('/api/users/me', methods=['DELETE'])
+@token_required
+def delete_my_account(current_user):
+    try:
+        user_id = current_user['user_id']
+        user_dao.delete_user(user_id)
+        return jsonify({'message': 'Your account and all associated data have been permanently deleted.'}), 200
+    except ValueError as val_err:
+        return jsonify({'message': str(val_err)}), 404
+    except Exception as e:
+        return jsonify({'message': f'Server error: {str(e)}'}), 500
+
+@user_api_bp.route('/api/users/me/password', methods=['PUT'])
+@token_required
+def change_my_password(current_user):
+    data = request.get_json()
+    current_password = data.get('currentPassword')
+    new_password = data.get('newPassword')
+
+    if not current_password or not new_password:
+        return jsonify({'message': 'Current password and new password are required.'}), 400
+
+    try:
+        user_id = current_user['user_id']
+        user_dao.change_password(user_id, current_password, new_password)
+        return jsonify({'message': 'Password updated successfully!'}), 200
+    except ValueError as val_err:
+        return jsonify({'message': str(val_err)}), 400
+    except Exception as e:
+        return jsonify({'message': f'Server error: {str(e)}'}), 500
+
+@user_api_bp.route('/api/auth/forgot-password', methods=['POST'])
+def forgot_password():
+    data = request.get_json()
+    email = data.get('email')
+    new_password = data.get('newPassword')
+
+    if not email or not new_password:
+        return jsonify({'message': 'Email and new password are required.'}), 400
+
+    try:
+        user_dao.reset_password_by_email(email, new_password)
+        return jsonify({'message': 'Password has been reset successfully. You can now log in with your new password.'}), 200
+    except ValueError as val_err:
+        return jsonify({'message': str(val_err)}), 404
+    except Exception as e:
+        return jsonify({'message': f'Server error: {str(e)}'}), 500
+
