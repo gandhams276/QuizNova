@@ -34,15 +34,21 @@ export default function Navbar({ activePage, setActivePage, userName, userRole, 
           <BookOpen size={16} />
           <span>Arena</span>
         </button>
-        {userName && userRole === 'teacher' && (
-          <button 
-            className={`nav-link ${activePage === 'dashboard' ? 'active' : ''}`}
-            onClick={() => setActivePage('dashboard')}
-          >
-            <Layers size={16} />
-            <span>Creator Portal</span>
-          </button>
-        )}
+        <button 
+          className={`nav-link ${activePage === 'dashboard' ? 'active' : ''}`}
+          onClick={() => {
+            if (!localStorage.getItem('quiznova_token')) {
+              setActivePage('dashboard'); // Shows Auth page
+            } else if (userRole === 'teacher') {
+              setActivePage('dashboard'); // Opens Creator portal
+            } else {
+              alert("Only Teacher accounts can access the Creator Portal. You can change your role in Settings or register a Teacher account.");
+            }
+          }}
+        >
+          <Layers size={16} />
+          <span>Creator Portal</span>
+        </button>
       </div>
 
       <div className="nav-brand" onClick={() => setActivePage('home')}>

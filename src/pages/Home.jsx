@@ -40,7 +40,7 @@ export default function Home({
     e.preventDefault();
     if (!nameInput.trim()) return;
     setUserName(nameInput.trim());
-    setUserRole(roleInput);
+    setUserRole('student');
   };
 
   const handleJoinSubmit = (e) => {
@@ -63,10 +63,10 @@ export default function Home({
     return (
       <div className="setup-overlay glass-card animate-fade-in">
         <h2 className="setup-title text-glow text-gradient">Welcome to QuizNova</h2>
-        <p className="portal-desc">To get started, please set up a quick nickname and select your default role. You can always change this later in Settings.</p>
+        <p className="portal-desc" style={{ marginBottom: '20px' }}>To get started, please set up a quick nickname to join class quizzes, or log in to create quizzes.</p>
         
         <form onSubmit={handleSetupSubmit}>
-          <div className="form-group">
+          <div className="form-group" style={{ marginBottom: '20px' }}>
             <label className="form-label" htmlFor="username">Enter your Name / Nickname</label>
             <input 
               className="form-input" 
@@ -80,29 +80,23 @@ export default function Home({
             />
           </div>
 
-          <label className="form-label">Select Your Role</label>
-          <div className="role-buttons">
-            <button 
-              type="button" 
-              className={`role-btn ${roleInput === 'student' ? 'active' : ''}`}
-              onClick={() => setRoleInput('student')}
-            >
-              Student / Test Taker
-            </button>
-            <button 
-              type="button" 
-              className={`role-btn ${roleInput === 'teacher' ? 'active' : ''}`}
-              onClick={() => setRoleInput('teacher')}
-            >
-              Teacher / Quiz Creator
-            </button>
-          </div>
-
           <button type="submit" className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
             <Sparkles size={18} />
-            <span>Launch App</span>
+            <span>Enter Student Arena</span>
           </button>
         </form>
+
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', borderTop: '1px solid var(--border-glass)', paddingTop: '20px', marginTop: '20px' }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Are you a teacher or quiz creator?</p>
+          <button 
+            type="button" 
+            className="btn-secondary" 
+            onClick={() => setActivePage('dashboard')}
+            style={{ width: '100%', justifyContent: 'center' }}
+          >
+            Sign In / Register as Creator
+          </button>
+        </div>
       </div>
     );
   }
