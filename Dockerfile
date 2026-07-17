@@ -7,7 +7,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 
 # Install npm dependencies
-RUN npm ci
+RUN npm install
 
 # Copy full frontend codebase
 COPY . .
