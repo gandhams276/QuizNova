@@ -4,7 +4,7 @@ QuizNova is a full-stack web application that uses Google's Gemini API to genera
 ---
 
 - 🤖 **AI Quiz Generation**
-  - Generate multiple-choice quizzes from a topic or text using Google Gemini 3.5 Flash.
+  - Generate multiple-choice quizzes from a topic or text using Google Gemini 1.5 Flash.
   - Supports large text inputs for creating detailed assessments.
 
 - 👥 **User Authentication**
@@ -37,7 +37,7 @@ QuizNova is a full-stack web application that uses Google's Gemini API to genera
 - Requests
 - MySQL
 - SQLAlchemy ORM
-- Google Gemini 3.5 Flash API
+- Google Gemini 1.5 Flash API
 
 ---
 
