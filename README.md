@@ -107,7 +107,13 @@ Create a `.env` file from the example:
 cp .env.example .env
 ```
 
-Add your Gemini API key and JWT secret:
+Add your Gemini API key and a custom JWT secret (you can use any random, secure string). 
+
+> [!TIP]
+> You can generate a secure random `JWT_SECRET` key by running this in your terminal:
+> ```bash
+> python -c "import secrets; print(secrets.token_hex(32))"
+> ```
 
 ```env
 GEMINI_API_KEY=your_api_key
@@ -175,6 +181,21 @@ Tracks completed test attempts:
 * `duration`: Seconds spent taking the quiz.
 * `responses`: JSON representation of selected options.
 * `submission_time`: Formatted completion timestamp.
+
+---
+
+## 🧪 Running Tests
+
+The application includes automated backend testing.
+
+### Run Tests
+To run the Python backend tests from the project root:
+
+```bash
+python -m unittest backend/tests/test_auth.py
+```
+
+These tests automatically use an in-memory SQLite database to run validation on user signup and login APIs without affecting your development database.
 
 ---
 
