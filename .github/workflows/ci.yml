@@ -53,6 +53,9 @@ jobs:
       - name: Compile python files
         run: python -m py_compile backend/*.py
 
+      - name: Run Backend Unit Tests
+        run: python -m unittest discover -s backend/tests -p "test_*.py"
+
   docker:
     name: Docker Build Validation
     runs-on: ubuntu-latest
