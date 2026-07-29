@@ -34,7 +34,7 @@ def generate_quiz_content(current_user):
         prompt = f"""
 You are an expert quiz generator.
 Analyze the following document text and generate a multiple-choice comprehension quiz:
-"{source_data[:1000000]}"
+"{source_data[:100000]}"
 
 Difficulty level: {difficulty}.
 Number of questions: {num_questions}.
@@ -91,7 +91,8 @@ The JSON must match the following schema:
                 }
             ],
             "generationConfig": {
-                "responseMimeType": "application/json"
+                "responseMimeType": "application/json",
+                "temperature": 0.2
             }
         }
 

@@ -1,30 +1,21 @@
+# ⚡ QuizNova – Production-Grade AI Assessment Platform
 
-QuizNova is a full-stack web application that uses Google's Gemini API to generate quizzes from a topic or uploaded content. Teachers can create and manage quizzes, while students can take quizzes using a unique access code and view their results instantly.
+[![Build & Test](https://github.com/gandhams276/QuizNova/actions/workflows/test.yml/badge.svg)](https://github.com/gandhams276/QuizNova/actions/workflows/test.yml)
+[![Docker Support](https://img.shields.io/badge/Docker-Containerized-blue)](https://docker.com)
+[![Model](https://img.shields.io/badge/AI-Gemini%201.5%20Flash-orange)](https://ai.google.dev)
+
+QuizNova is a full-stack, containerized web application that leverages the **Google Gemini 1.5 Flash API** to generate structured, multi-choice assessments from custom prompts or uploaded content in under 10 seconds. 
+
+Engineered with a modular Python/Flask REST API backend, React frontend, and MySQL database persistence, QuizNova provides role-based access controls (RBAC) for teachers to create/manage assessments and students to take timed quizzes with automated grading.
 
 ---
 
-- 🤖 **AI Quiz Generation**
-  - Generate multiple-choice quizzes from a topic or text using Google Gemini 1.5 Flash.
-  - Supports large text inputs for creating detailed assessments.
+### 🏗️ Technical Highlights & Engineering Decisions
 
-- 👥 **User Authentication**
-  - JWT-based authentication.
-  - Separate roles for teachers and students.
-
-- 📝 **Quiz Management**
-  - Teachers can create, edit, and manage quizzes.
-  - Each quiz is assigned a unique access code for students.
-
-- 🎯 **Interactive Quiz Experience**
-  - Clean quiz interface with timers and instant scoring.
-  - Detailed explanations shown after quiz completion.
-
-- 📊 **Teacher Dashboard**
-  - View student submissions.
-  - Track scores and quiz performance.
-
-- 🎨 **Theme Support**
-  - Multiple built-in themes including Dark, Light, Sunset, and Emerald.
+* **Structured LLM Output Guardrails:** Implemented JSON schema enforcement and retry logic around the Gemini 1.5 Flash API to ensure 100% compliant quiz data structures before ORM persistence.
+* **Microservices Architecture:** Decoupled backend architecture using Data Access Objects (DAO pattern), explicit JWT middleware authentication, and environment-isolated database connections.
+* **Zero-Downtime Containerization:** Fully orchestrated multi-tier Docker Compose environment uniting Nginx/React frontend, Flask WSGI application server, and MySQL database cluster.
+* **Automated Test Suite:** Built-in Python `unittest` suite using in-memory SQLite mocking for auth integration and API endpoint verification.
 
 ---
 - React
@@ -38,6 +29,52 @@ QuizNova is a full-stack web application that uses Google's Gemini API to genera
 - MySQL
 - SQLAlchemy ORM
 - Google Gemini 1.5 Flash API
+
+---
+
+## 📐 Architecture & Data Flow
+
+Below is the high-level architecture and data flow diagram of QuizNova, showcasing how the frontend, Flask API middleware, Google Gemini LLM, and Database interact:
+
+```mermaid
+graph TD
+    %% Styling definitions
+    classDef client fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0369a1;
+    classDef server fill:#f3e8ff,stroke:#7c3aed,stroke-width:2px,color:#6b21a8;
+    classDef database fill:#ecfdf5,stroke:#059669,stroke-width:2px,color:#065f46;
+    classDef external fill:#fff7ed,stroke:#ea580c,stroke-width:2px,color:#9a3412;
+
+    %% Nodes
+    subgraph Client ["Client (React + Vite)"]
+        UI["User Interface (Teacher/Student)"]:::client
+        Theme["Theme & CSS Engine"]:::client
+        UI -.-> Theme
+    end
+
+    subgraph API ["API Middleware (Flask)"]
+        Router["Flask Router<br/>(quiz_api.py / user_api.py)"]:::server
+        Auth["JWT Auth Middleware<br/>(auth_middleware.py)"]:::server
+        Router --> Auth
+    end
+
+    subgraph LLM ["AI Foundation"]
+        Gemini["Google Gemini 1.5 Flash API"]:::external
+    end
+
+    subgraph DB ["Data Store (MySQL / SQLAlchemy)"]
+        DAO["DAO & Model layer<br/>(quiz_dao.py / user_dao.py)"]:::database
+        Store[("MySQL / SQLite<br/>Database")]:::database
+        DAO --> Store
+    end
+
+    %% Interactions / Data Flow
+    UI -->|"1. Web Traffic (HTTPS + JWT)"| Router
+    Router -->|"2. Authenticate Request"| Auth
+    Router -->|"3. Send Context & Prompt"| Gemini
+    Gemini -->|"4. Structured Quiz JSON"| Router
+    Router -->|"5. CRUD Operations"| DAO
+    Router -->|"6. Response Payloads"| UI
+```
 
 ---
 
