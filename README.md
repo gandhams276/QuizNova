@@ -1,4 +1,4 @@
-# ⚡ QuizNova – Production-Grade AI Assessment Platform
+# ⚡ QuizNova – AI Assessment Platform
 
 [![Build & Test](https://github.com/gandhams276/QuizNova/actions/workflows/test.yml/badge.svg)](https://github.com/gandhams276/QuizNova/actions/workflows/test.yml)
 [![Docker Support](https://img.shields.io/badge/Docker-Containerized-blue)](https://docker.com)
